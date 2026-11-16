@@ -1,0 +1,11 @@
+# 一行一个，这几种写法都支持（# 开头是注释）
+#
+# 1) magnet 链接（带不带 tracker 都行，脚本会自动补公共 tracker）
+# 2) .torrent 的 http(s) 下载地址
+# 3) 本地 .torrent 文件路径
+# 4) 聊天软件里复制出来的整段分享文案（会自动抠出 magnet/URL）
+#
+# 下面这个是 Blender 基金会的开源电影 Sintel（CC-BY），
+# 用来验证脚本能真的从 P2P 网络下完东西。
+magnet:?xt=urn:btih:08ada5a7a6183aae1e09d831df6748d566095a10&dn=Sintel
+https://webtorrent.io/torrents/sintel.torrent

@@ -1,12 +1,17 @@
 # 下载成品
 downloads/
 **/downloads/
+# 种子缓存
+.torrent-cache/
 
 # 下载中间文件
 *.part
 *.ytdl
 *.frag
 *.temp
+*.aria2
+bt-summary.json
+douyin-summary.json
 
 # 汇总/日志
 download-summary.json

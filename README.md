@@ -6,6 +6,7 @@
 DownloadTools/
 ├─ bilibili视频下载器/   # B 站批量下载（1080p，BV号/av号/链接/标题都行）
 ├─ douyin下载器/         # 抖音批量下载（免登录，最高 720p）
+├─ 种子下载器/           # BT 种子/magnet 批量下载（aria2 引擎）
 ├─ 其他下载器/           # 其他站点（待扩充）
 ├─ git相关/              # git 常用操作、代理与凭据说明
 └─ README.md             # 本文件
@@ -38,6 +39,20 @@ python verify_videos.py --dir downloads
 游客最高只能拿 **720p**（1080p 需登录，脚本不读 cookie）。
 详见 [douyin下载器/README.md](douyin下载器/README.md)。
 
+## 种子下载器
+
+BT 种子 / magnet 批量下载。协议部分交给成熟的 **aria2** 引擎，脚本只负责清单解析、
+多种子共享一个引擎、实时进度、断点续传、去重和校验。
+
+```powershell
+cd 种子下载器
+winget install --id aria2.aria2     # 只需一次
+python bt_download.py --url-file bt.txt --out-dir downloads
+python verify_torrent.py --dir downloads
+```
+
+详见 [种子下载器/README.md](种子下载器/README.md)。
+
 ## 其他下载器
 
 给其他站点留的位置，目前见 [其他下载器/README.md](其他下载器/README.md)。
@@ -50,7 +65,9 @@ python verify_videos.py --dir downloads
 
 - Python 3.10+
 - `pip install -U yt-dlp`
+- `pip install requests`
 - `ffmpeg` / `ffprobe` 在 PATH 中
+- 种子下载额外需要 `aria2`（`winget install --id aria2.aria2`）
 
 ## 免责声明
 
