@@ -1,0 +1,10 @@
+# 默认按内容自动判断
+* text=auto eol=lf
+# Windows 批处理必须是 CRLF，否则 cmd 可能解析异常
+*.bat text eol=crlf
+*.cmd text eol=crlf
+# 二进制不要动
+*.mp4 binary
+*.png binary
+*.jpg binary
+*.zip binary

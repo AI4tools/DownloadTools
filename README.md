@@ -1,0 +1,43 @@
+# DownloadTools
+
+各种视频/资源批量下载脚本的集合。
+
+```
+DownloadTools/
+├─ bilibili视频下载器/   # B 站批量下载（1080p，BV号/av号/链接/标题都行）
+├─ 其他下载器/           # 其他站点（待扩充）
+├─ git相关/              # git 常用操作、代理与凭据说明
+└─ README.md             # 本文件
+```
+
+## bilibili视频下载器
+
+一行一个目标，支持 **纯 BV 号 / av 号 / 完整链接 / 标题关键词**，批量下载 1080p
+（H.264 + AAC，MP4），自带 ffprobe 校验。
+
+```powershell
+cd bilibili视频下载器
+python download_1080p.py --url-file videos.txt --out-dir downloads --jobs 3
+python verify_videos.py --dir downloads --expect 3
+```
+
+详见 [bilibili视频下载器/README.md](bilibili视频下载器/README.md)。
+
+## 其他下载器
+
+给其他站点留的位置，目前见 [其他下载器/README.md](其他下载器/README.md)。
+
+## git相关
+
+代理、凭据、常用命令：见 [git相关/README.md](git相关/README.md)。
+
+## 环境
+
+- Python 3.10+
+- `pip install -U yt-dlp`
+- `ffmpeg` / `ffprobe` 在 PATH 中
+
+## 免责声明
+
+仅用于下载你有权访问、且允许离线保存的内容。请遵守站点服务条款与当地法律，
+不要用于二次分发或规避付费。

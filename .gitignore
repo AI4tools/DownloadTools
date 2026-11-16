@@ -1,0 +1,32 @@
+# 下载成品
+downloads/
+**/downloads/
+
+# 下载中间文件
+*.part
+*.ytdl
+*.frag
+*.temp
+
+# 汇总/日志
+download-summary.json
+batch-out.txt
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# cookies / 凭据，绝对不能提交
+cookies.txt
+*.cookies.txt
+.env
+*.key
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
