@@ -5,6 +5,7 @@
 ```
 DownloadTools/
 ├─ bilibili视频下载器/   # B 站批量下载（1080p，BV号/av号/链接/标题都行）
+├─ douyin下载器/         # 抖音批量下载（免登录，最高 720p）
 ├─ 其他下载器/           # 其他站点（待扩充）
 ├─ git相关/              # git 常用操作、代理与凭据说明
 └─ README.md             # 本文件
@@ -22,6 +23,20 @@ python verify_videos.py --dir downloads --expect 3
 ```
 
 详见 [bilibili视频下载器/README.md](bilibili视频下载器/README.md)。
+
+## douyin下载器
+
+抖音视频批量下载，支持 **分享文案 / 短链 / 完整链接 / 19 位 ID**。
+无需登录、无需 cookie、无需签名（走移动端 feed 接口）。
+
+```powershell
+cd douyin下载器
+python douyin_download.py --url-file douyin.txt --out-dir downloads --jobs 3
+python verify_videos.py --dir downloads
+```
+
+游客最高只能拿 **720p**（1080p 需登录，脚本不读 cookie）。
+详见 [douyin下载器/README.md](douyin下载器/README.md)。
 
 ## 其他下载器
 
