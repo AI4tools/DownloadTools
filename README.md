@@ -8,6 +8,7 @@ DownloadTools/
 ├─ douyin下载器/         # 抖音批量下载（免登录，最高 720p）
 ├─ 种子下载器/           # BT 种子/magnet 批量下载（aria2 引擎）
 ├─ 其他下载器/           # 其他站点（待扩充）
+├─ 3d-asset-downloader/  # 3D 场景/模型/材质/HDRI 下载 skill
 ├─ git相关/              # git 常用操作、代理与凭据说明
 └─ README.md             # 本文件
 ```
@@ -56,6 +57,31 @@ python verify_torrent.py --dir downloads
 ## 其他下载器
 
 给其他站点留的位置，目前见 [其他下载器/README.md](其他下载器/README.md)。
+
+## 3d-asset-downloader（3D 场景/资产下载）
+
+OpenCode skill，覆盖 **Sketchfab、Poly Haven、Fab、Unity Asset Store** 等站点的
+3D 场景/模型/材质/HDRI 下载。
+
+- **Sketchfab**：浏览器登录态 + archive 直链批量下载；GLB/USDZ；4K/2K/1K；
+  自动处理 429 限流和 400 降级；附带批量取直链的 JS。
+- **Poly Haven**：CC0 公共 API，模型/贴图/HDRI 直下，无需登录。
+- **Fab / Unity**：登录/handoff 或编辑器导入，不做硬爬。
+- 附：各站点下载路线、CC0/CC-BY/NC/SA 授权说明、Blender Decimate 轻量化脚本。
+
+安装：把 `3d-asset-downloader/` 复制到 `~/.config/opencode/skills/`（全局）或
+项目的 `.opencode/skills/`，重载后即可用 `@3d-asset-downloader` 调用。
+
+```powershell
+# Poly Haven 模型
+python 3d-asset-downloader/scripts/polyhaven_download.py `
+  --type models --ids modular_factory_facade --res 2k --out assets/polyhaven
+
+# 重场景 Decimate + 轻量 .blend
+blender -b -P 3d-asset-downloader/scripts/blender_lite.py -- input.glb output.blend 0.2
+```
+
+详见 [3d-asset-downloader/SKILL.md](3d-asset-downloader/SKILL.md)。
 
 ## git相关
 
